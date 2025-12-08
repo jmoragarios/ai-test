@@ -1,49 +1,155 @@
-// Custom styles for the user list component
-.table {
-  th {
-    font-weight: 500;
-    color: #6c757d;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  td {
-    vertical-align: middle;
-  }
-
-  .badge {
-    font-weight: 500;
-    padding: 0.35em 0.65em;
-  }
+.container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
-.avatar {
-  width: 40px;
-  height: 40px;
+.header {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  background-color: #f8f9fa;
-  border-radius: 50%;
-  font-weight: 600;
-  color: #6c757d;
-}
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
 
-.btn-sm {
-  padding: 0.25rem 0.5rem;
-  font-size: 0.75rem;
-}
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
 
-.dropdown-menu {
-  font-size: 0.875rem;
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
 
-  .bi {
-    width: 1.25em;
-    text-align: center;
+    .user-count {
+      color: rgba(0, 0, 0, 0.6);
+      font-size: 0.875rem;
+    }
+
+    .search-field {
+      width: 250px;
+      
+      ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+        display: none;
+      }
+    }
+
+    .filter-btn,
+    .create-btn {
+      mat-icon {
+        margin-left: 4px;
+      }
+    }
   }
 }
 
-.pagination {
-  margin-bottom: 0;
+.table-card {
+  mat-card {
+    padding: 0;
+  }
+
+  table {
+    width: 100%;
+
+    th {
+      font-weight: 500;
+      color: rgba(0, 0, 0, 0.6);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 16px;
+    }
+
+    td {
+      padding: 16px;
+    }
+
+    .user-cell {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #e8eaf6;
+        border-radius: 50%;
+        font-weight: 600;
+        color: #5c6bc0;
+      }
+
+      .user-info {
+        .user-name {
+          font-weight: 500;
+          margin-bottom: 4px;
+        }
+
+        .user-email {
+          font-size: 0.875rem;
+          color: rgba(0, 0, 0, 0.6);
+        }
+      }
+    }
+
+    .username-cell {
+      text-transform: uppercase;
+      font-size: 0.875rem;
+    }
+
+    .role-chip {
+      font-size: 0.75rem;
+      height: 24px;
+      background-color: #f5f5f5;
+      color: rgba(0, 0, 0, 0.87);
+    }
+
+    .actions-header {
+      text-align: right;
+    }
+
+    .actions-cell {
+      text-align: right;
+
+      button {
+        mat-icon {
+          margin-left: 4px;
+        }
+      }
+    }
+  }
+
+  mat-row:hover {
+    background-color: #fafafa;
+  }
+}
+
+.warn-action {
+  color: #f44336;
+
+  mat-icon {
+    color: #f44336;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+
+    .header-actions {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+
+      .search-field {
+        width: 100%;
+      }
+    }
+  }
 }

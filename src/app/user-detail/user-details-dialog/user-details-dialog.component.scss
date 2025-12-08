@@ -1,0 +1,91 @@
+.dialog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 24px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.info-section {
+  .section-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0.6);
+    margin: 0 0 16px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .info-item {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    strong {
+      font-weight: 500;
+    }
+
+    mat-chip {
+      height: 24px;
+      font-size: 12px;
+      min-height: 24px;
+    }
+  }
+}
+
+// Chip color classes
+.active-chip {
+  background-color: #4caf50 !important;
+  color: white !important;
+}
+
+.inactive-chip {
+  background-color: #f44336 !important;
+  color: white !important;
+}
+
+.warning-chip {
+  background-color: #ff9800 !important;
+  color: white !important;
+}
+
+.secondary-chip {
+  background-color: #9e9e9e !important;
+  color: white !important;
+}
+
+// Info card styling
+.info-card {
+  background-color: #e3f2fd;
+  margin-top: 24px;
+
+  mat-card-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px !important;
+
+    .info-icon {
+      color: #1976d2;
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+
+    span {
+      flex: 1;
+      color: rgba(0, 0, 0, 0.87);
+      line-height: 1.5;
+    }
+  }
+}
+
+// Dialog content spacing
+mat-dialog-content {
+  max-height: 60vh;
+  overflow-y: auto;
+}

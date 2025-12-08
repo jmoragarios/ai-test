@@ -1,0 +1,58 @@
+<h2 mat-dialog-title>User Information</h2>
+
+<mat-dialog-content>
+  <div class="dialog-grid">
+    <div class="info-section">
+      <h3 class="section-title">Basic Information</h3>
+      <div class="info-item">
+        <strong>Full Name:</strong> {{ user.firstName }} {{ user.lastName }}
+      </div>
+      <div class="info-item">
+        <strong>Email:</strong> {{ user.email }}
+      </div>
+      <div class="info-item">
+        <strong>Phone:</strong> {{ user.phone || 'N/A' }}
+      </div>
+      <div class="info-item">
+        <strong>Status:</strong>
+        <mat-chip 
+          [class.active-chip]="user.status === 'Active'"
+          [class.inactive-chip]="user.status === 'Inactive'">
+          {{ user.status }}
+        </mat-chip>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <h3 class="section-title">Account Details</h3>
+      <div class="info-item">
+        <strong>User ID:</strong> {{ user.id }}
+      </div>
+      <div class="info-item">
+        <strong>Time Zone:</strong> {{ user.timeZone }}
+      </div>
+      <div class="info-item">
+        <strong>Alarm Suppression:</strong>
+        <mat-chip 
+          [class.warning-chip]="user.isPowerEnergyAlarmSuppressed"
+          [class.secondary-chip]="!user.isPowerEnergyAlarmSuppressed">
+          {{ user.isPowerEnergyAlarmSuppressed ? 'Enabled' : 'Disabled' }}
+        </mat-chip>
+      </div>
+      <div class="info-item">
+        <strong>Last Login:</strong> Just now
+      </div>
+    </div>
+  </div>
+
+  <mat-card class="info-card">
+    <mat-card-content>
+      <mat-icon class="info-icon">info</mat-icon>
+      <span>This is a read-only view of the user's information. To make changes, please use the form below.</span>
+    </mat-card-content>
+  </mat-card>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button (click)="onClose()">Close</button>
+</mat-dialog-actions>
