@@ -1,0 +1,53 @@
+.toolbar-brand {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+.breadcrumb-header {
+  background-color: #28a745;
+  padding: 8px 0;
+  color: white;
+}
+
+.breadcrumb-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumb-link {
+  color: white;
+  text-decoration: none;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.breadcrumb-separator {
+  margin: 0 8px;
+  font-size: 16px;
+}
+
+.breadcrumb-current {
+  font-weight: 500;
+}
+
+.date-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

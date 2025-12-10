@@ -1,1 +1,42 @@
-/* You can add global styles to this file, and also import other style files */
+/* Material Theme - using prebuilt theme from angular.json */
+
+/* Global styles */
+html, body { 
+  height: 100%; 
+  margin: 0; 
+  font-family: Roboto, "Helvetica Neue", sans-serif; 
+}
+
+/* Custom overrides for green header */
+.breadcrumb-header {
+  background-color: #28a745 !important;
+}
+
+/* Utility classes for spacing */
+.container-fluid {
+  padding: 16px;
+}
+
+/* Custom Material overrides */
+.mat-mdc-card {
+  margin-bottom: 16px;
+}
+
+.mat-mdc-table {
+  width: 100%;
+}
+
+.mat-mdc-header-cell {
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.54);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+/* Remove Bootstrap dependencies */
+.d-flex { display: flex; }
+.justify-content-between { justify-content: space-between; }
+.align-items-center { align-items: center; }
+.mb-4 { margin-bottom: 24px; }
+.me-3 { margin-right: 16px; }
+.text-muted { color: rgba(0, 0, 0, 0.54); }
