@@ -1,1 +1,67 @@
 /* You can add global styles to this file, and also import other style files */
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.navbar-brand {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* Custom utility classes to replace Bootstrap */
+.d-flex { display: flex; }
+.justify-content-between { justify-content: space-between; }
+.justify-content-center { justify-content: center; }
+.align-items-center { align-items: center; }
+.ms-auto { margin-left: auto; }
+.me-2 { margin-right: 0.5rem; }
+.me-3 { margin-right: 1rem; }
+.mb-0 { margin-bottom: 0; }
+.mb-3 { margin-bottom: 1rem; }
+.mb-4 { margin-bottom: 1.5rem; }
+.p-4 { padding: 1.5rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.pt-3 { padding-top: 1rem; }
+.mt-4 { margin-top: 1.5rem; }
+.ms-3 { margin-left: 1rem; }
+.container-fluid { width: 100%; padding-right: 15px; padding-left: 15px; }
+.row { display: flex; flex-wrap: wrap; }
+.col-md-6 { flex: 0 0 50%; max-width: 50%; }
+.text-muted { color: #6c757d; }
+.text-white { color: white; }
+.text-uppercase { text-transform: uppercase; }
+.text-end { text-align: end; }
+.text-danger { color: #dc3545; }
+.fw-medium { font-weight: 500; }
+.fw-semibold { font-weight: 600; }
+.fw-normal { font-weight: 400; }
+.h4 { font-size: 1.5rem; }
+.small { font-size: 0.875rem; }
+.bg-success { background-color: #198754; }
+.bg-white { background-color: white; }
+.border-bottom { border-bottom: 1px solid #dee2e6; }
+.rounded-circle { border-radius: 50%; }
+.bg-light { background-color: #f8f9fa; }
+.table-responsive { overflow-x: auto; }
+.table { width: 100%; margin-bottom: 1rem; color: #212529; }
+.table th, .table td { padding: 0.75rem; vertical-align: top; border-top: 1px solid #dee2e6; }
+.table-hover tbody tr:hover { background-color: rgba(0,0,0,.075); }
+.table-light { background-color: #f8f9fa; }
+.input-group { position: relative; display: flex; flex-wrap: wrap; align-items: stretch; width: 100%; }
+.form-control { display: block; width: 100%; padding: 0.375rem 0.75rem; font-size: 1rem; line-height: 1.5; color: #212529; background-color: #fff; background-image: none; border: 1px solid #ced4da; border-radius: 0.25rem; }
+.pagination { display: flex; padding-left: 0; list-style: none; border-radius: 0.25rem; }
+.pagination-sm .page-link { padding: 0.25rem 0.5rem; font-size: 0.875rem; }
+.page-item { position: relative; display: block; }
+.page-link { position: relative; display: block; padding: 0.5rem 0.75rem; margin-left: -1px; line-height: 1.25; color: #007bff; text-decoration: none; background-color: #fff; border: 1px solid #dee2e6; }
+.page-item.active .page-link { z-index: 1; color: #fff; background-color: #007bff; border-color: #007bff; }
+.page-item.disabled .page-link { color: #6c757d; pointer-events: none; cursor: auto; background-color: #fff; border-color: #dee2e6; }
+.alert { position: relative; padding: 0.75rem 1.25rem; margin-bottom: 1rem; border: 1px solid transparent; border-radius: 0.25rem; }
+.alert-info { color: #0c5460; background-color: #d1ecf1; border-color: #bee5eb; }
+.text-decoration-none { text-decoration: none; }
+.breadcrumb { display: flex; flex-wrap: wrap; padding: 0.75rem 1rem; margin-bottom: 1rem; list-style: none; background-color: #e9ecef; border-radius: 0.25rem; }
+.breadcrumb-item + .breadcrumb-item::before { display: inline-block; padding-right: 0.5rem; padding-left: 0.5rem; color: #6c757d; content: '/'; }
+.breadcrumb-item.active { color: #6c757d; }
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

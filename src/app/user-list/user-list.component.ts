@@ -1,7 +1,7 @@
 import { NgFor } from '@angular/common';
 import { Component } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
-import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
+import { SharedMaterialModule } from '../shared/shared-material.module';
 
 interface User {
   id: number;
@@ -15,7 +15,7 @@ interface User {
 @Component({
   selector: 'app-user-list',
   standalone: true,
-  imports: [RouterModule, NgFor, NgbDropdownModule],
+  imports: [RouterModule, NgFor, SharedMaterialModule],
   templateUrl: './user-list.component.html',
   styleUrls: ['./user-list.component.scss']
 })

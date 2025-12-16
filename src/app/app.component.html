@@ -1,14 +1,17 @@
-<!-- White Navigation Bar -->
-<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
-  <div class="container-fluid">
-    <a class="navbar-brand" [routerLink]="['/']">Logo</a>
-    <div class="ms-auto d-flex align-items-center">
-      <i class="bi bi-bell me-3" style="font-size: 1.25rem;"></i>
-      <i class="bi bi-list me-3" style="font-size: 1.5rem; cursor: pointer;"></i>
-      <i class="bi bi-person-circle" style="font-size: 1.5rem;"></i>
-    </div>
-  </div>
-</nav>
+<!-- Material Navigation Bar -->
+<mat-toolbar color="primary" class="bg-white border-bottom">
+  <span class="navbar-brand" [routerLink]="['/']">Logo</span>
+  <span class="spacer"></span>
+  <button mat-icon-button>
+    <mat-icon>notifications</mat-icon>
+  </button>
+  <button mat-icon-button>
+    <mat-icon>menu</mat-icon>
+  </button>
+  <button mat-icon-button>
+    <mat-icon>account_circle</mat-icon>
+  </button>
+</mat-toolbar>
 
 <!-- Green Header with Breadcrumb -->
 <div class="bg-success py-2">
