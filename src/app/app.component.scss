@@ -1,0 +1,70 @@
+// Navigation Toolbar Styles
+.app-toolbar {
+  background-color: white;
+  border-bottom: 1px solid #dee2e6;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0 16px;
+}
+
+.logo-button {
+  font-size: 1.25rem;
+  font-weight: 500;
+  
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+// Breadcrumb header styles
+.breadcrumb-header {
+  background-color: #198754; // Bootstrap success green
+  padding: 8px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+}
+
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.breadcrumb-link {
+  color: white !important;
+  text-decoration: none;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.breadcrumb-current {
+  color: white;
+  opacity: 0.9;
+}
+
+.date-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  
+  mat-icon {
+    color: white;
+  }
+}
+
+// Main content area
+.main-content {
+  padding: 16px;
+  max-width: 100%;
+}

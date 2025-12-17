@@ -1,0 +1,360 @@
+<!-- Material Components Test Page -->
+<div style="padding: 24px; max-width: 1200px; margin: 0 auto;">
+  
+  <!-- Page Header -->
+  <mat-toolbar color="primary" style="margin-bottom: 24px;">
+    <mat-icon>science</mat-icon>
+    <span style="margin-left: 8px;">Material Components Test</span>
+  </mat-toolbar>
+
+  <!-- Test Status Card -->
+  <mat-card style="margin-bottom: 24px; background-color: #e8f5e9;">
+    <mat-card-content>
+      <div style="display: flex; align-items: center;">
+        <mat-icon style="color: #2e7d32; margin-right: 12px;">check_circle</mat-icon>
+        <div>
+          <strong>SharedMaterialModule loaded successfully!</strong>
+          <p style="margin: 4px 0 0 0; color: #666;">All 26 Material modules are available.</p>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Buttons Section -->
+  <mat-card style="margin-bottom: 24px;">
+    <mat-card-header>
+      <mat-card-title>Buttons (MatButtonModule)</mat-card-title>
+      <mat-card-subtitle>Replaces Bootstrap .btn classes</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;">
+        <button mat-button>Basic</button>
+        <button mat-raised-button>Raised</button>
+        <button mat-raised-button color="primary">Primary</button>
+        <button mat-raised-button color="accent">Accent</button>
+        <button mat-raised-button color="warn">Warn</button>
+        <button mat-stroked-button>Stroked</button>
+        <button mat-flat-button color="primary">Flat</button>
+        <button mat-icon-button>
+          <mat-icon>favorite</mat-icon>
+        </button>
+        <button mat-fab color="primary">
+          <mat-icon>add</mat-icon>
+        </button>
+        <button mat-mini-fab color="accent">
+          <mat-icon>edit</mat-icon>
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Icons Section -->
+  <mat-card style="margin-bottom: 24px;">
+    <mat-card-header>
+      <mat-card-title>Icons (MatIconModule)</mat-card-title>
+      <mat-card-subtitle>Replaces Bootstrap Icons (bi-*)</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; align-items: center;">
+        <div style="text-align: center;">
+          <mat-icon>notifications</mat-icon>
+          <div style="font-size: 11px;">notifications</div>
+        </div>
+        <div style="text-align: center;">
+          <mat-icon>account_circle</mat-icon>
+          <div style="font-size: 11px;">account_circle</div>
+        </div>
+        <div style="text-align: center;">
+          <mat-icon>search</mat-icon>
+          <div style="font-size: 11px;">search</div>
+        </div>
+        <div style="text-align: center;">
+          <mat-icon>edit</mat-icon>
+          <div style="font-size: 11px;">edit</div>
+        </div>
+        <div style="text-align: center;">
+          <mat-icon>delete</mat-icon>
+          <div style="font-size: 11px;">delete</div>
+        </div>
+        <div style="text-align: center;">
+          <mat-icon>visibility</mat-icon>
+          <div style="font-size: 11px;">visibility</div>
+        </div>
+        <div style="text-align: center;">
+          <mat-icon>close</mat-icon>
+          <div style="font-size: 11px;">close</div>
+        </div>
+        <div style="text-align: center;">
+          <mat-icon>check</mat-icon>
+          <div style="font-size: 11px;">check</div>
+        </div>
+        <div style="text-align: center;">
+          <mat-icon>add</mat-icon>
+          <div style="font-size: 11px;">add</div>
+        </div>
+        <div style="text-align: center;">
+          <mat-icon>menu</mat-icon>
+          <div style="font-size: 11px;">menu</div>
+        </div>
+        <div style="text-align: center;">
+          <mat-icon>event</mat-icon>
+          <div style="font-size: 11px;">event</div>
+        </div>
+        <div style="text-align: center;">
+          <mat-icon>info</mat-icon>
+          <div style="font-size: 11px;">info</div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Form Fields Section -->
+  <mat-card style="margin-bottom: 24px;">
+    <mat-card-header>
+      <mat-card-title>Form Controls</mat-card-title>
+      <mat-card-subtitle>Replaces Bootstrap .form-control, .form-select, .form-switch</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div style="display: grid; gap: 16px; margin-top: 16px;">
+        
+        <!-- Text Input -->
+        <mat-form-field appearance="outline">
+          <mat-label>Text Input</mat-label>
+          <input matInput [(ngModel)]="testValue" placeholder="Enter text">
+          <mat-icon matPrefix>person</mat-icon>
+          <mat-hint>This replaces .form-control</mat-hint>
+        </mat-form-field>
+
+        <!-- Select Dropdown -->
+        <mat-form-field appearance="outline">
+          <mat-label>Select Dropdown</mat-label>
+          <mat-select [(ngModel)]="selectedOption">
+            <mat-option *ngFor="let option of options" [value]="option.value">
+              {{ option.label }}
+            </mat-option>
+          </mat-select>
+          <mat-hint>This replaces .form-select</mat-hint>
+        </mat-form-field>
+
+        <!-- Checkbox -->
+        <div>
+          <mat-checkbox [(ngModel)]="isChecked">
+            Checkbox (replaces .form-check)
+          </mat-checkbox>
+        </div>
+
+        <!-- Slide Toggle -->
+        <div>
+          <mat-slide-toggle [(ngModel)]="isToggled" color="primary">
+            Slide Toggle (replaces .form-switch)
+          </mat-slide-toggle>
+        </div>
+
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Menu (Dropdown) Section -->
+  <mat-card style="margin-bottom: 24px;">
+    <mat-card-header>
+      <mat-card-title>Menu (MatMenuModule)</mat-card-title>
+      <mat-card-subtitle>Replaces NgbDropdownModule</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content style="margin-top: 16px;">
+      <button mat-raised-button [matMenuTriggerFor]="filterMenu" color="primary">
+        <mat-icon>filter_list</mat-icon>
+        Filter Options
+      </button>
+      <mat-menu #filterMenu="matMenu">
+        <button mat-menu-item>
+          <mat-icon>check</mat-icon>
+          <span>Active Users</span>
+        </button>
+        <button mat-menu-item>
+          <mat-icon>close</mat-icon>
+          <span>Inactive Users</span>
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item>
+          <mat-icon>people</mat-icon>
+          <span>All Users</span>
+        </button>
+      </mat-menu>
+
+      <button mat-stroked-button [matMenuTriggerFor]="actionsMenu" style="margin-left: 12px;">
+        Actions
+        <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+      <mat-menu #actionsMenu="matMenu">
+        <button mat-menu-item>
+          <mat-icon>edit</mat-icon>
+          <span>Edit</span>
+        </button>
+        <button mat-menu-item>
+          <mat-icon>visibility</mat-icon>
+          <span>View Details</span>
+        </button>
+        <button mat-menu-item>
+          <mat-icon>manage_accounts</mat-icon>
+          <span>Assign Roles</span>
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item style="color: #d32f2f;">
+          <mat-icon>delete</mat-icon>
+          <span>Delete</span>
+        </button>
+      </mat-menu>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Chips (Badges) Section -->
+  <mat-card style="margin-bottom: 24px;">
+    <mat-card-header>
+      <mat-card-title>Chips (MatChipsModule)</mat-card-title>
+      <mat-card-subtitle>Replaces Bootstrap .badge classes</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content style="margin-top: 16px;">
+      <mat-chip-set aria-label="Status chips">
+        <mat-chip>Default</mat-chip>
+        <mat-chip color="primary" selected>Active</mat-chip>
+        <mat-chip color="accent" selected>Administrator</mat-chip>
+        <mat-chip color="warn" selected>Inactive</mat-chip>
+        <mat-chip disabled>Disabled</mat-chip>
+      </mat-chip-set>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Simple Table -->
+  <mat-card style="margin-bottom: 24px;">
+    <mat-card-header>
+      <mat-card-title>Simple Table (MatTableModule)</mat-card-title>
+      <mat-card-subtitle>Replaces Bootstrap .table classes</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <table mat-table [dataSource]="[
+        {name: 'John Doe', role: 'Admin', status: 'Active'},
+        {name: 'Jane Smith', role: 'User', status: 'Active'},
+        {name: 'Bob Johnson', role: 'User', status: 'Inactive'}
+      ]" style="width: 100%; margin-top: 16px;">
+        
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Name</th>
+          <td mat-cell *matCellDef="let user">{{ user.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="role">
+          <th mat-header-cell *matHeaderCellDef>Role</th>
+          <td mat-cell *matCellDef="let user">{{ user.role }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let user">{{ user.status }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="['name', 'role', 'status']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['name', 'role', 'status'];"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Progress Indicators -->
+  <mat-card style="margin-bottom: 24px;">
+    <mat-card-header>
+      <mat-card-title>Progress Indicators</mat-card-title>
+      <mat-card-subtitle>Loading states and progress bars</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content style="margin-top: 16px;">
+      <div style="margin-bottom: 20px;">
+        <h4 style="margin-bottom: 8px;">Spinner</h4>
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 8px;">Progress Bar</h4>
+        <mat-progress-bar mode="determinate" value="65"></mat-progress-bar>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Divider Example -->
+  <mat-card style="margin-bottom: 24px;">
+    <mat-card-header>
+      <mat-card-title>Divider (MatDividerModule)</mat-card-title>
+      <mat-card-subtitle>Replaces Bootstrap borders and hr tags</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content style="margin-top: 16px;">
+      <p>Content above divider</p>
+      <mat-divider></mat-divider>
+      <p style="margin-top: 16px;">Content below divider</p>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Tooltips -->
+  <mat-card style="margin-bottom: 24px;">
+    <mat-card-header>
+      <mat-card-title>Tooltips (MatTooltipModule)</mat-card-title>
+      <mat-card-subtitle>Hover to see tooltips</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content style="margin-top: 16px;">
+      <button mat-raised-button 
+              matTooltip="This is a helpful tooltip" 
+              matTooltipPosition="above"
+              color="primary">
+        Hover me (tooltip above)
+      </button>
+      <button mat-raised-button 
+              matTooltip="Tooltip on the right" 
+              matTooltipPosition="right"
+              style="margin-left: 12px;">
+        Hover me (tooltip right)
+      </button>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Badge Indicators -->
+  <mat-card style="margin-bottom: 24px;">
+    <mat-card-header>
+      <mat-card-title>Badge Indicators (MatBadgeModule)</mat-card-title>
+      <mat-card-subtitle>For notification counts</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content style="margin-top: 16px; display: flex; gap: 24px;">
+      <button mat-icon-button matBadge="3" matBadgeColor="warn">
+        <mat-icon>notifications</mat-icon>
+      </button>
+      <button mat-icon-button matBadge="15" matBadgeColor="primary">
+        <mat-icon>mail</mat-icon>
+      </button>
+      <button mat-icon-button matBadge="99+" matBadgeColor="accent">
+        <mat-icon>message</mat-icon>
+      </button>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Success Message -->
+  <mat-card style="background-color: #c8e6c9; margin-bottom: 24px;">
+    <mat-card-content>
+      <div style="display: flex; align-items: center; color: #1b5e20;">
+        <mat-icon style="margin-right: 12px;">check_circle</mat-icon>
+        <div>
+          <strong>All Material Components Loaded Successfully!</strong>
+          <p style="margin: 4px 0 0 0;">You can now start migrating Bootstrap components to Angular Material.</p>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Footer with action buttons -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 32px;">
+    <button mat-stroked-button routerLink="/">
+      <mat-icon>arrow_back</mat-icon>
+      Back to App
+    </button>
+    <div>
+      <button mat-raised-button color="primary" style="margin-left: 12px;">
+        <mat-icon>description</mat-icon>
+        View Documentation
+      </button>
+    </div>
+  </div>
+
+</div>

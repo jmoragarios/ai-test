@@ -1,0 +1,111 @@
+// Dialog content layout
+.user-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.info-section {
+  h3 {
+    color: #666;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .label {
+    font-weight: 500;
+    color: #333;
+  }
+
+  .value {
+    color: #666;
+  }
+}
+
+// Info banner styling
+.info-banner {
+  background-color: #e3f2fd;
+  margin-top: 16px;
+  
+  mat-card-content {
+    padding: 12px !important;
+  }
+  
+  .banner-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: #0277bd;
+
+    mat-icon {
+      flex-shrink: 0;
+      color: #0277bd;
+    }
+
+    span {
+      line-height: 1.5;
+    }
+  }
+}
+
+// Dialog title
+h2[mat-dialog-title] {
+  margin: 0;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+// Dialog content
+mat-dialog-content {
+  padding: 24px;
+  min-height: 300px;
+}
+
+// Dialog actions
+mat-dialog-actions {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+// Chip status styling
+mat-chip {
+  &.status-active {
+    background-color: #4caf50 !important;
+    color: white !important;
+  }
+
+  &.status-inactive {
+    background-color: #9e9e9e !important;
+    color: white !important;
+  }
+
+  &.alarm-enabled {
+    background-color: #ff9800 !important;
+    color: white !important;
+  }
+
+  &.alarm-disabled {
+    background-color: #e0e0e0 !important;
+    color: #666 !important;
+  }
+}

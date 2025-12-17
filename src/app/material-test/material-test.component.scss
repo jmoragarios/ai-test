@@ -1,0 +1,25 @@
+// Material Test Component Styles
+
+:host {
+  display: block;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+mat-card {
+  mat-card-header {
+    margin-bottom: 0;
+  }
+}
+
+// Make table rows hoverable
+table {
+  tr.mat-mdc-row:hover {
+    background-color: #f5f5f5;
+  }
+}
+
+// Ensure proper spacing in card content
+mat-card-content {
+  padding-top: 16px !important;
+}

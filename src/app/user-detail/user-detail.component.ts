@@ -3,7 +3,9 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NgClass, NgIf } from '@angular/common';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { MatDialog } from '@angular/material/dialog';
+import { SharedMaterialModule } from '../shared-material.module';
+import { UserInfoDialogComponent } from './user-info-dialog/user-info-dialog.component';
 
 interface User {
   id: number;
@@ -19,7 +21,7 @@ interface User {
 @Component({
   selector: 'app-user-detail',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, NgClass, NgIf],
+  imports: [CommonModule, FormsModule, RouterLink, NgClass, NgIf, SharedMaterialModule],
   templateUrl: './user-detail.component.html',
   styleUrl: './user-detail.component.scss'
 })
@@ -46,11 +48,18 @@ export class UserDetailComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private modalService: NgbModal
+    private dialog: MatDialog
   ) {}
 
-  openUserDetailsModal(content: any) {
-    this.modalService.open(content, { size: 'lg' });
+  openUserDetailsModal(): void {
+    const dialogRef = this.dialog.open(UserInfoDialogComponent, {
+      width: '800px',
+      data: this.user
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('Dialog closed');
+    });
   }
 
   ngOnInit(): void {

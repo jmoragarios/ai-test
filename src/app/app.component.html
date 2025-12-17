@@ -1,32 +1,32 @@
 <!-- White Navigation Bar -->
-<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
-  <div class="container-fluid">
-    <a class="navbar-brand" [routerLink]="['/']">Logo</a>
-    <div class="ms-auto d-flex align-items-center">
-      <i class="bi bi-bell me-3" style="font-size: 1.25rem;"></i>
-      <i class="bi bi-list me-3" style="font-size: 1.5rem; cursor: pointer;"></i>
-      <i class="bi bi-person-circle" style="font-size: 1.5rem;"></i>
-    </div>
-  </div>
-</nav>
+<mat-toolbar class="app-toolbar">
+  <a mat-button [routerLink]="['/']" class="logo-button">Logo</a>
+  <span class="spacer"></span>
+  <button mat-icon-button aria-label="Notifications">
+    <mat-icon>notifications</mat-icon>
+  </button>
+  <button mat-icon-button aria-label="Menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <button mat-icon-button aria-label="Account">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+</mat-toolbar>
 
-<!-- Green Header with Breadcrumb -->
-<div class="bg-success py-2">
-  <div class="container-fluid d-flex justify-content-between align-items-center">
-    <nav aria-label="breadcrumb" class="mb-0">
-      <ol class="breadcrumb mb-0">
-        <li class="breadcrumb-item"><a [routerLink]="['/']" class="text-white text-decoration-none">Home</a></li>
-        <li class="breadcrumb-item active text-white" aria-current="page">User Management</li>
-      </ol>
-    </nav>
-    <div class="text-white">
-      <i class="bi bi-calendar3 me-2"></i>
-      <span>{{ currentDate | date:'d-MMM-yyyy HH:mm' }} CPT</span>
-    </div>
+<!-- Breadcrumb Header -->
+<div class="breadcrumb-header">
+  <nav aria-label="breadcrumb" class="breadcrumb-nav">
+    <a [routerLink]="['/']" class="breadcrumb-link">Home</a>
+    <mat-icon>chevron_right</mat-icon>
+    <span class="breadcrumb-current">User Management</span>
+  </nav>
+  <div class="date-display">
+    <mat-icon>event</mat-icon>
+    <span>{{ currentDate | date:'d-MMM-yyyy HH:mm' }} CPT</span>
   </div>
 </div>
 
 <!-- Main Content Area with Router Outlet -->
-<main class="container-fluid p-4">
+<main class="main-content">
   <router-outlet></router-outlet>
 </main>

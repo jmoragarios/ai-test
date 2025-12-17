@@ -1,136 +1,111 @@
 <!-- Header with breadcrumb and actions -->
-<div class="d-flex justify-content-between align-items-center mb-4">
-  <h4 class="mb-0">User Details</h4>
-  <div class="d-flex align-items-center">
-    <button class="btn btn-outline-secondary me-2" (click)="cancel()">
-      <i class="bi bi-x-lg me-1"></i> Cancel
+<div class="page-header">
+  <h2 class="page-title">User Details</h2>
+  <div class="header-actions">
+    <button mat-stroked-button (click)="cancel()" style="margin-right: 8px;">
+      <mat-icon>close</mat-icon> Cancel
     </button>
-    <button class="btn btn-outline-info me-2" (click)="openUserDetailsModal(userDetailsModal)">
-      <i class="bi bi-info-circle me-1"></i> View Details
+    <button mat-stroked-button color="primary" (click)="openUserDetailsModal()" style="margin-right: 8px;">
+      <mat-icon>info</mat-icon> View Details
     </button>
-    <button class="btn btn-primary" (click)="saveChanges()">
-      <i class="bi bi-check-lg me-1"></i> Save
+    <button mat-raised-button color="primary" (click)="saveChanges()">
+      <mat-icon>check</mat-icon> Save
     </button>
   </div>
 </div>
 
-<!-- User Details Modal -->
-<ng-template #userDetailsModal let-modal>
-  <div class="modal-header">
-    <h5 class="modal-title">User Information</h5>
-    <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')" aria-label="Close"></button>
-  </div>
-  <div class="modal-body">
-    <div class="row mb-3">
-      <div class="col-md-6">
-        <h6 class="text-muted">Basic Information</h6>
-        <p><strong>Full Name:</strong> {{ user.firstName }} {{ user.lastName }}</p>
-        <p><strong>Email:</strong> {{ user.email }}</p>
-        <p><strong>Phone:</strong> {{ user.phone || 'N/A' }}</p>
-        <p><strong>Status:</strong>
-          <span [ngClass]="{
-            'badge bg-success': user.status === 'Active',
-            'badge bg-danger': user.status === 'Inactive'
-          }">
-            {{ user.status }}
-          </span>
-        </p>
-      </div>
-      <div class="col-md-6">
-        <h6 class="text-muted">Account Details</h6>
-        <p><strong>User ID:</strong> {{ user.id }}</p>
-        <p><strong>Time Zone:</strong> {{ user.timeZone }}</p>
-        <p><strong>Alarm Suppression:</strong>
-          <span class="badge" [ngClass]="user.isPowerEnergyAlarmSuppressed ? 'bg-warning' : 'bg-secondary'">
-            {{ user.isPowerEnergyAlarmSuppressed ? 'Enabled' : 'Disabled' }}
-          </span>
-        </p>
-        <p><strong>Last Login:</strong> Just now</p>
-      </div>
-    </div>
-    <div class="alert alert-info">
-      <i class="bi bi-info-circle me-2"></i>
-      This is a read-only view of the user's information. To make changes, please use the form below.
-    </div>
-  </div>
-  <div class="modal-footer">
-    <button type="button" class="btn btn-outline-secondary" (click)="modal.close('Close click')">Close</button>
-  </div>
-</ng-template>
-
-<div class="card shadow-sm">
-  <div class="card-body p-4">
-    <h4 class="card-title mb-4">Edit User</h4>
-
+<mat-card class="user-detail-card">
+  <mat-card-header>
+    <mat-card-title>Edit User</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
     <form (ngSubmit)="saveChanges()">
-      <div class="row mb-3">
-        <div class="col-md-6">
-          <label for="userId" class="form-label">User ID</label>
-          <input type="text" class="form-control" id="userId" [value]="user.id" disabled>
-        </div>
+      <!-- User ID (disabled) -->
+      <div class="form-row-single">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>User ID</mat-label>
+          <input matInput [value]="user.id" disabled>
+        </mat-form-field>
       </div>
 
-      <div class="row mb-3">
-        <div class="col-md-6">
-          <label for="firstName" class="form-label">First Name</label>
-          <input type="text" class="form-control" id="firstName" [(ngModel)]="user.firstName" name="firstName" required>
-        </div>
-        <div class="col-md-6">
-          <label for="lastName" class="form-label">Last Name</label>
-          <input type="text" class="form-control" id="lastName" [(ngModel)]="user.lastName" name="lastName" required>
-        </div>
+      <!-- First Name & Last Name -->
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>First Name</mat-label>
+          <input matInput [(ngModel)]="user.firstName" name="firstName" required>
+          <mat-icon matPrefix>person</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Last Name</mat-label>
+          <input matInput [(ngModel)]="user.lastName" name="lastName" required>
+        </mat-form-field>
       </div>
 
-      <div class="row mb-3">
-        <div class="col-md-6">
-          <label for="email" class="form-label">Email Address</label>
-          <input type="email" class="form-control" id="email" [(ngModel)]="user.email" name="email" required>
-        </div>
-        <div class="col-md-6">
-          <label for="phone" class="form-label">Phone Number</label>
-          <input type="tel" class="form-control" id="phone" [(ngModel)]="user.phone" name="phone">
-        </div>
+      <!-- Email & Phone -->
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Email Address</mat-label>
+          <input matInput type="email" [(ngModel)]="user.email" name="email" required>
+          <mat-icon matPrefix>email</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Phone Number</mat-label>
+          <input matInput type="tel" [(ngModel)]="user.phone" name="phone">
+          <mat-icon matPrefix>phone</mat-icon>
+        </mat-form-field>
       </div>
 
-      <div class="row mb-4">
-        <div class="col-md-6">
-          <label for="timeZone" class="form-label">Time Zone</label>
-          <select class="form-select" id="timeZone" [(ngModel)]="user.timeZone" name="timeZone" required>
-            <option *ngFor="let tz of timeZones" [value]="tz">{{ tz }}</option>
-          </select>
-        </div>
+      <!-- Time Zone -->
+      <div class="form-row-single">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Time Zone</mat-label>
+          <mat-select [(ngModel)]="user.timeZone" name="timeZone" required>
+            <mat-option *ngFor="let tz of timeZones" [value]="tz">
+              {{ tz }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matPrefix>schedule</mat-icon>
+        </mat-form-field>
       </div>
 
-      <div class="form-check form-switch mb-4">
-        <input class="form-check-input" type="checkbox" id="alarmSuppression"
-               [(ngModel)]="user.isPowerEnergyAlarmSuppressed" name="isPowerEnergyAlarmSuppressed">
-        <label class="form-check-label" for="alarmSuppression">
+      <!-- Alarm Suppression Toggle -->
+      <div class="toggle-section">
+        <mat-slide-toggle 
+          [(ngModel)]="user.isPowerEnergyAlarmSuppressed"
+          name="isPowerEnergyAlarmSuppressed"
+          color="primary">
           Power/Energy Module Alarm Suppression
-        </label>
+        </mat-slide-toggle>
       </div>
     </form>
 
     <!-- User Status -->
-    <div class="border-top pt-3 mt-4">
-      <div class="d-flex justify-content-between align-items-center">
-        <div>
-          <h6 class="mb-1">User Status</h6>
-          <span class="badge"
-                [ngClass]="user.status === 'Active' ? 'bg-success' : 'bg-secondary'">
+    <mat-divider style="margin: 24px 0;"></mat-divider>
+    
+    <div class="status-section">
+      <div class="status-info">
+        <h3>User Status</h3>
+        <mat-chip-set>
+          <mat-chip [class.status-active]="user.status === 'Active'"
+                    [class.status-inactive]="user.status === 'Inactive'">
             {{ user.status }}
-          </span>
-        </div>
-        <div>
-          <button class="btn btn-outline-danger btn-sm" *ngIf="user.status === 'Active'"
-                  (click)="user.status = 'Inactive'">
-            <i class="bi bi-person-x me-1"></i> Deactivate User
-          </button>
-          <button class="btn btn-outline-success btn-sm" *ngIf="user.status === 'Inactive'"
-                  (click)="user.status = 'Active'">
-            <i class="bi bi-person-check me-1"></i> Activate User
-          </button>
-        </div>
+          </mat-chip>
+        </mat-chip-set>
+      </div>
+      <div class="status-actions">
+        <button mat-stroked-button color="warn" *ngIf="user.status === 'Active'"
+                (click)="user.status = 'Inactive'">
+          <mat-icon>person_remove</mat-icon>
+          Deactivate User
+        </button>
+        <button mat-stroked-button color="accent" *ngIf="user.status === 'Inactive'"
+                (click)="user.status = 'Active'">
+          <mat-icon>person_add</mat-icon>
+          Activate User
+        </button>
       </div>
     </div>
-  </div>
-</div>
+  </mat-card-content>
+</mat-card>

@@ -1,49 +1,118 @@
-// Custom styles for the user list component
-.table {
-  th {
-    font-weight: 500;
-    color: #6c757d;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  td {
-    vertical-align: middle;
-  }
-
-  .badge {
-    font-weight: 500;
-    padding: 0.35em 0.65em;
+// Material Table Styles
+.table-container {
+  overflow: auto;
+  
+  .users-table {
+    width: 100%;
   }
 }
 
-.avatar {
+// User info cell styling
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
   width: 40px;
   height: 40px;
+  border-radius: 50%;
+  background-color: #f5f5f5;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #f8f9fa;
-  border-radius: 50%;
-  font-weight: 600;
+  color: #666;
+  font-weight: 500;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-weight: 500;
+  color: #212529;
+}
+
+.user-email {
+  font-size: 0.875rem;
   color: #6c757d;
 }
 
-.btn-sm {
-  padding: 0.25rem 0.5rem;
-  font-size: 0.75rem;
+// Column specific styles
+.name-column {
+  min-width: 250px;
 }
 
-.dropdown-menu {
-  font-size: 0.875rem;
+.actions-column {
+  text-align: right;
+}
 
-  .bi {
-    width: 1.25em;
-    text-align: center;
+// Row hover effect
+.user-row {
+  cursor: pointer;
+  
+  &:hover {
+    background-color: #f8f9fa;
   }
 }
 
-.pagination {
-  margin-bottom: 0;
+// Paginator styling
+mat-paginator {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  background-color: white;
+}
+
+// Text utilities
+.role-cell {
+  text-transform: uppercase;
+}
+
+.total-count {
+  color: #666;
+  margin-right: 12px;
+}
+
+// Material icon spacing in buttons
+button mat-icon {
+  margin-right: 4px;
+}
+
+// Search field styling
+.search-field {
+  width: 300px;
+  
+  mat-icon {
+    color: rgba(0, 0, 0, 0.54);
+  }
+}
+
+// Layout styles
+.user-list-container {
+  padding: 16px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+}
+
+// Card styling
+.user-table-card {
+  margin-top: 0;
 }

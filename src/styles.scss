@@ -1,1 +1,66 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global Styles - Angular Material Theme */
+
+/* Base HTML/Body */
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #fafafa;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Remove default button styling */
+button {
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* Material icon alignment fix */
+mat-icon {
+  vertical-align: middle;
+}
+
+/* Utility classes for consistent spacing */
+.page-container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Typography utilities */
+.text-muted {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.text-bold {
+  font-weight: 500;
+}
+
+/* Common flex utilities */
+.flex-spacer {
+  flex: 1 1 auto;
+}
+
+/* Card spacing */
+mat-card {
+  margin-bottom: 16px;
+}
+
+/* Form field width helper */
+.full-width {
+  width: 100%;
+}
+
+/* Responsive helper */
+@media (max-width: 768px) {
+  .page-container {
+    padding: 16px;
+  }
+}

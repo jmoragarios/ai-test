@@ -1,7 +1,10 @@
-import { NgFor } from '@angular/common';
-import { Component } from '@angular/core';
+import { NgFor, NgIf } from '@angular/common';
+import { Component, ViewChild, AfterViewInit } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
-import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
+import { SharedMaterialModule } from '../shared-material.module';
+import { MatTableDataSource } from '@angular/material/table';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
 
 interface User {
   id: number;
@@ -15,11 +18,18 @@ interface User {
 @Component({
   selector: 'app-user-list',
   standalone: true,
-  imports: [RouterModule, NgFor, NgbDropdownModule],
+  imports: [RouterModule, NgFor, NgIf, SharedMaterialModule],
   templateUrl: './user-list.component.html',
   styleUrls: ['./user-list.component.scss']
 })
-export class UserListComponent {
+export class UserListComponent implements AfterViewInit {
+  filterLabel = 'All Active Users';
+  displayedColumns: string[] = ['name', 'username', 'role', 'actions'];
+  dataSource: MatTableDataSource<User>;
+  
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  @ViewChild(MatSort) sort!: MatSort;
+  
   users: User[] = [
     {
       id: 1,
@@ -103,9 +113,64 @@ export class UserListComponent {
     }
   ];
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) {
+    this.dataSource = new MatTableDataSource(this.users);
+  }
+
+  ngAfterViewInit() {
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
+  }
+
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value;
+    this.dataSource.filter = filterValue.trim().toLowerCase();
+
+    if (this.dataSource.paginator) {
+      this.dataSource.paginator.firstPage();
+    }
+  }
 
   viewUserDetails(userId: number): void {
     this.router.navigate(['/users', userId]);
+  }
+
+  editUser(userId: number): void {
+    this.router.navigate(['/users', userId]);
+  }
+
+  assignRoles(userId: number): void {
+    // TODO: Implement role assignment
+    console.log('Assign roles for user:', userId);
+  }
+
+  deactivateUser(userId: number): void {
+    // TODO: Implement deactivation with confirmation
+    console.log('Deactivate user:', userId);
+  }
+
+  deleteUser(userId: number): void {
+    // TODO: Implement deletion with confirmation
+    console.log('Delete user:', userId);
+  }
+
+  filterUsers(filter: 'active' | 'inactive' | 'all'): void {
+    switch(filter) {
+      case 'active':
+        this.filterLabel = 'Active Users';
+        // TODO: Implement actual filtering logic
+        console.log('Filtering active users');
+        break;
+      case 'inactive':
+        this.filterLabel = 'Inactive Users';
+        // TODO: Implement actual filtering logic
+        console.log('Filtering inactive users');
+        break;
+      case 'all':
+        this.filterLabel = 'All Users';
+        // TODO: Implement actual filtering logic
+        console.log('Showing all users');
+        break;
+    }
   }
 }
